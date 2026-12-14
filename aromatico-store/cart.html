@@ -16,6 +16,11 @@
                 <a href="about.html" class="nav__link">О нас</a>
                 <a href="contacts.html" class="nav__link">Контакты</a>
             </nav>
+            <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">
+                <span class="menu-toggle__line"></span>
+                <span class="menu-toggle__line"></span>
+                <span class="menu-toggle__line"></span>
+            </button>
             <div class="header__actions">
                 <a href="cart.html" class="cart-link" aria-label="Корзина">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.69 11H6.8l-2-3H2z"></path></svg>
@@ -70,5 +75,23 @@
     </footer>
 
     <script src="js/app.js"></script>
+
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+    <nav class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu__header">
+            <a href="index.html" class="logo">AROMATICO</a>
+            <button class="menu-close" aria-label="Закрыть меню">
+                <span class="menu-close__line"></span>
+                <span class="menu-close__line"></span>
+            </button>
+        </div>
+        <ul class="mobile-menu__list">
+            <li><a href="catalog.html" class="mobile-menu__link">Каталог</a></li>
+            <li><a href="new.html" class="mobile-menu__link">Новинки</a></li>
+            <li><a href="about.html" class="mobile-menu__link">О нас</a></li>
+            <li><a href="contacts.html" class="mobile-menu__link">Контакты</a></li>
+            <li><a href="cart.html" class="mobile-menu__link mobile-menu__link--cart">Корзина <span id="mobile-cart-count">0</span></a></li>
+        </ul>
+    </nav>
 </body>
 </html>

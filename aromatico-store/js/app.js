@@ -70,6 +70,8 @@ function formatPrice(n) {
 function updateCartCount() {
     const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
     $$('#cart-count').forEach(el => { el.textContent = totalItems; });
+    const mobileCount = $('#mobile-cart-count');
+    if (mobileCount) mobileCount.textContent = totalItems;
 }
 
 function saveCart() {
@@ -308,4 +310,39 @@ document.addEventListener('DOMContentLoaded', () => {
     if ($('#featured-products')) {
         renderProductCard('#featured-products', products.slice(0, 4));
     }
+
+    // ---------- Mobile menu ----------
+    const menuToggle = $('.menu-toggle');
+    const menuClose = $('.menu-close');
+    const mobileMenuOverlay = $('#mobile-menu-overlay');
+    const mobileMenu = $('#mobile-menu');
+
+    function openMenu() {
+        if (menuToggle) menuToggle.classList.add('menu-toggle--active');
+        if (mobileMenuOverlay) mobileMenuOverlay.style.display = 'block';
+        if (mobileMenu) {
+            mobileMenu.classList.add('mobile-menu--open');
+            mobileMenu.style.display = 'block';
+        }
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+        if (menuToggle) menuToggle.classList.remove('menu-toggle--active');
+        if (mobileMenuOverlay) mobileMenuOverlay.style.display = 'none';
+        if (mobileMenu) {
+            mobileMenu.classList.remove('mobile-menu--open');
+            setTimeout(() => { if (mobileMenu) mobileMenu.style.display = 'none'; }, 350);
+        }
+        document.body.style.overflow = '';
+    }
+
+    if (menuToggle) menuToggle.addEventListener('click', openMenu);
+    if (menuClose) menuClose.addEventListener('click', closeMenu);
+    if (mobileMenuOverlay) mobileMenuOverlay.addEventListener('click', closeMenu);
+
+    // Закрытие при клике на ссылку мобильного меню
+    $$('.mobile-menu__link').forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
 });
